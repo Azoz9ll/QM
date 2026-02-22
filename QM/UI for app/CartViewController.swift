@@ -54,7 +54,7 @@ final class CartViewController: UIViewController, UITableViewDataSource {
     
     private func fetchCart() {
         guard let customerID = UserDefaults.standard.string(forKey: "customer_id"),
-              let url = URL(string: "http://192.168.100.185:8000/get_cart.php?customer_id=\(customerID)") else { return }
+              let url = URL(string: "http://localhost:8000/get_cart.php?customer_id=\(customerID)") else { return }
         
         URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
@@ -94,7 +94,7 @@ final class CartViewController: UIViewController, UITableViewDataSource {
         
         cell.imageView?.image = nil
         
-        if let url = URL(string: "http://192.168.100.185:8000/\(item.image_url)") {
+        if let url = URL(string: "http://localhost:8000/\(item.image_url)") {
             URLSession.shared.dataTask(with: url) { data, _, _ in
                 if let data = data,
                    let image = UIImage(data: data) {
@@ -122,7 +122,7 @@ final class CartViewController: UIViewController, UITableViewDataSource {
     private func deleteCartItem(named productName: String) {
 
         guard let customerID = UserDefaults.standard.string(forKey: "customer_id"),
-              let url = URL(string: "http://192.168.100.185:8000/delete_cart_item.php") else { return }
+              let url = URL(string: "http://localhost:8000/delete_cart_item.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -156,4 +156,7 @@ struct CartItemResponse: Codable {
     let image_url: String
     let quantity: Int
     let total: Double
+}
+#Preview {
+    CartViewController()
 }

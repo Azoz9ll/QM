@@ -69,7 +69,7 @@ class LoginViewController: UIViewController {
     }
     
     func login(email: String, password: String) {
-        guard let url = URL(string: "http://192.168.100.185:8000/login.php") else { return }
+        guard let url = URL(string: "http://localhost:8000/login.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -105,7 +105,7 @@ class LoginViewController: UIViewController {
     }
 
     func register(fullName: String, email: String, password: String) {
-        guard let url = URL(string: "http://192.168.100.185:8000/register.php") else { return }
+        guard let url = URL(string: "http://localhost:8000/register.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

@@ -88,7 +88,7 @@ final class ProductsViewController: UIViewController, UICollectionViewDataSource
     }
     
     private func fetchProducts() {
-        guard let url = URL(string: "http://192.168.100.185:8000/products.php") else { return }
+        guard let url = URL(string: "http://localhost:8000/products.php") else { return }
 
         URLSession.shared.dataTask(with: url) { data, response, error in
             if let error = error {
@@ -115,7 +115,7 @@ final class ProductsViewController: UIViewController, UICollectionViewDataSource
     }
     
     private func addToCart(productID: String) {
-        guard let url = URL(string: "http://192.168.100.185:8000/add_to_cart.php") else { return }
+        guard let url = URL(string: "http://localhost:8000/add_to_cart.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -232,7 +232,7 @@ final class ProductCell: UICollectionViewCell {
         
         imageView.image = UIImage(systemName: "photo")
         
-        if let url = URL(string: "http://192.168.100.185:8000/\(product.imageUrl)") {
+        if let url = URL(string: "http://localhost:8000/\(product.imageUrl)") {
             URLSession.shared.dataTask(with: url) { data, response, error in
                 guard let data = data,
                       let image = UIImage(data: data) else { return }

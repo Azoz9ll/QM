@@ -106,7 +106,7 @@ class ProductDetailViewController: UIViewController, PKPaymentAuthorizationViewC
         priceLabel.text = "\(product.price) SAR"
         descriptionLabel.text = product.description
 
-        if let url = URL(string: "http://192.168.100.185:8000/\(product.imageUrl)") {
+        if let url = URL(string: "http://localhost:8000/\(product.imageUrl)") {
             URLSession.shared.dataTask(with: url) { data, _, _ in
                 if let data = data {
                     DispatchQueue.main.async {
@@ -120,7 +120,7 @@ class ProductDetailViewController: UIViewController, PKPaymentAuthorizationViewC
     @objc private func addToCartTapped() {
         guard let product = product,
               let customerID = UserDefaults.standard.string(forKey: "customer_id"),
-              let url = URL(string: "http://192.168.100.185:8000/add_to_cart.php") else { return }
+              let url = URL(string: "http://localhost:8000/add_to_cart.php") else { return }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
