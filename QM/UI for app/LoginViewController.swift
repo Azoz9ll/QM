@@ -7,7 +7,7 @@
 
 import SwiftUI
 import UIKit
-
+//class login
 class LoginViewController: UIViewController {
 
     let emailField = UITextField()
@@ -18,34 +18,22 @@ class LoginViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .white
+        view.backgroundColor = UIColor.systemGroupedBackground
 
         titleLabel.text = "QM"
-        titleLabel.font = UIFont.systemFont(ofSize: 100, weight: .bold)
+        titleLabel.font = UIFont.systemFont(ofSize: 80, weight: .heavy)
         titleLabel.textAlignment = .center
         titleLabel.textColor = .black
+        titleLabel.alpha = 0
 
-        emailField.placeholder = "Email"
-        emailField.borderStyle = .roundedRect
-        emailField.autocapitalizationType = .none
+        configureTextField(emailField, placeholder: "Email")
         emailField.keyboardType = .emailAddress
 
-        passwordField.placeholder = "Password"
+        configureTextField(passwordField, placeholder: "Password")
         passwordField.isSecureTextEntry = true
-        passwordField.borderStyle = .roundedRect
-        passwordField.autocapitalizationType = .none
 
-        loginButton.setTitle("Login Account", for: .normal)
-        loginButton.backgroundColor = .systemBlue
-        loginButton.setTitleColor(.white, for: .normal)
-        loginButton.layer.cornerRadius = 8
-        loginButton.contentEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
-
-        registerButton.setTitle("Create New Account", for: .normal)
-        registerButton.backgroundColor = .systemGreen
-        registerButton.setTitleColor(.white, for: .normal)
-        registerButton.layer.cornerRadius = 8
-        registerButton.contentEdgeInsets = UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16)
+        configurePrimaryButton(loginButton, title: "Login")
+        configureSecondaryButton(registerButton, title: "Create Account")
 
         loginButton.addTarget(self, action: #selector(loginTapped), for: .touchUpInside)
         registerButton.addTarget(self, action: #selector(registerTapped), for: .touchUpInside)
@@ -62,12 +50,53 @@ class LoginViewController: UIViewController {
             stack.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
             stack.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30)
         ])
+
+        UIView.animate(withDuration: 1.0) {
+            self.titleLabel.alpha = 1
+        }
+    }
+
+
+    private func configureTextField(_ textField: UITextField, placeholder: String) {
+        textField.placeholder = placeholder
+        textField.backgroundColor = .white
+        textField.textColor = .black
+        textField.layer.cornerRadius = 14
+        textField.layer.borderWidth = 1
+        textField.layer.borderColor = UIColor.systemGray4.cgColor
+        textField.autocapitalizationType = .none
+        textField.setLeftPaddingPoints(16)
+        textField.heightAnchor.constraint(equalToConstant: 55).isActive = true
+        textField.layer.shadowColor = UIColor.black.cgColor
+        textField.layer.shadowOpacity = 0.05
+        textField.layer.shadowOffset = CGSize(width: 0, height: 2)
+        textField.layer.shadowRadius = 4
+    }
+
+    private func configurePrimaryButton(_ button: UIButton, title: String) {
+        button.setTitle(title, for: .normal)
+        button.backgroundColor = .black
+        button.setTitleColor(.white, for: .normal)
+        button.layer.cornerRadius = 16
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+        button.heightAnchor.constraint(equalToConstant: 55).isActive = true
+    }
+
+    private func configureSecondaryButton(_ button: UIButton, title: String) {
+        button.setTitle(title, for: .normal)
+        button.backgroundColor = .white
+        button.setTitleColor(.black, for: .normal)
+        button.layer.cornerRadius = 16
+        button.layer.borderWidth = 1
+        button.layer.borderColor = UIColor.black.cgColor
+        button.titleLabel?.font = UIFont.systemFont(ofSize: 17, weight: .medium)
+        button.heightAnchor.constraint(equalToConstant: 55).isActive = true
     }
         
     @objc func loginTapped() {
         login(email: emailField.text ?? "", password: passwordField.text ?? "")
     }
-    
+    //API login for server php
     func login(email: String, password: String) {
         guard let url = URL(string: "http://localhost:8000/login.php") else { return }
 
@@ -103,7 +132,7 @@ class LoginViewController: UIViewController {
         let password = passwordField.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         register(fullName: email, email: email, password: password)
     }
-
+           //API register new acaent
     func register(fullName: String, email: String, password: String) {
         guard let url = URL(string: "http://localhost:8000/register.php") else { return }
 
@@ -145,6 +174,16 @@ class LoginViewController: UIViewController {
     }
 }
 
+
+extension UITextField {
+    func setLeftPaddingPoints(_ amount:CGFloat){
+        let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: amount, height: self.frame.size.height))
+        leftView = paddingView
+        leftViewMode = .always
+    }
+}
+
 #Preview {
     LoginViewController()
 }
+

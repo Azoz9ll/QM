@@ -10,27 +10,50 @@ final class ProductsViewController: UIViewController, UICollectionViewDataSource
         super.viewDidLoad()
         
         title = "QM"
-        view.backgroundColor = .white
+        let titleLabel = UILabel()
+        titleLabel.text = "QM"
+        titleLabel.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+        titleLabel.textColor = .black
+        navigationItem.titleView = titleLabel
+        navigationController?.navigationBar.prefersLargeTitles = false
+        navigationItem.largeTitleDisplayMode = .never
+
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        appearance.backgroundColor = UIColor(red: 245/255, green: 245/255, blue: 247/255, alpha: 1)
+        appearance.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 22, weight: .bold)]
+        // large titles disabled
+
+        navigationController?.navigationBar.standardAppearance = appearance
+        navigationController?.navigationBar.scrollEdgeAppearance = appearance
+        view.backgroundColor = UIColor(red: 245/255, green: 245/255, blue: 247/255, alpha: 1)
         
         setupCollectionView()
 
         fetchProducts()
         
         // زر السلة يمين
-        navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "🛒",
-            style: .plain,
-            target: self,
-            action: #selector(openCart)
-        )
-        
+        let cartButton = UIButton(type: .system)
+        cartButton.setImage(UIImage(systemName: "cart.fill"), for: .normal)
+        cartButton.tintColor = .black
+        cartButton.backgroundColor = .white
+        cartButton.layer.cornerRadius = 18
+        cartButton.frame = CGRect(x: 0, y: 0, width: 36, height: 36)
+        cartButton.addTarget(self, action: #selector(openCart), for: .touchUpInside)
+
+        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: cartButton)
+
         // زر تسجيل الخروج يسار بدل السهم
-        navigationItem.leftBarButtonItem = UIBarButtonItem(
-            title: "Log out",
-            style: .plain,
-            target: self,
-            action: #selector(logoutTapped)
-        )
+        let logoutButton = UIButton(type: .system)
+        logoutButton.setTitle("Log out", for: .normal)
+        logoutButton.setTitleColor(.black, for: .normal)
+        logoutButton.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        logoutButton.backgroundColor = .white
+        logoutButton.layer.cornerRadius = 18
+        logoutButton.contentEdgeInsets = UIEdgeInsets(top: 6, left: 14, bottom: 6, right: 14)
+        logoutButton.addTarget(self, action: #selector(logoutTapped), for: .touchUpInside)
+
+        navigationItem.leftBarButtonItem = UIBarButtonItem(customView: logoutButton)
     }
     
     private func setupCollectionView() {
@@ -39,7 +62,7 @@ final class ProductsViewController: UIViewController, UICollectionViewDataSource
         layout.minimumInteritemSpacing = 16
         
         collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
-        collectionView.backgroundColor = .white
+        collectionView.backgroundColor = .clear
         collectionView.dataSource = self
         collectionView.delegate = self
         collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -77,7 +100,7 @@ final class ProductsViewController: UIViewController, UICollectionViewDataSource
                         sizeForItemAt indexPath: IndexPath) -> CGSize {
         
         let width = (collectionView.frame.width - 16) / 2
-        return CGSize(width: width, height: width + 60)
+        return CGSize(width: width, height: width + 100)
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
@@ -172,9 +195,14 @@ final class ProductCell: UICollectionViewCell {
     override init(frame: CGRect) {
         super.init(frame: frame)
         
-        contentView.layer.cornerRadius = 12
-        contentView.layer.borderWidth = 1
-        contentView.layer.borderColor = UIColor.systemGray4.cgColor
+        contentView.layer.cornerRadius = 22
+        contentView.layer.masksToBounds = true
+        
+        layer.shadowColor = UIColor.black.cgColor
+        layer.shadowOpacity = 0.08
+        layer.shadowRadius = 15
+        layer.shadowOffset = CGSize(width: 0, height: 8)
+        layer.masksToBounds = false
         
         setupUI()
     }
@@ -185,21 +213,29 @@ final class ProductCell: UICollectionViewCell {
     
     private func setupUI() {
         imageView.contentMode = .scaleAspectFit
-        imageView.backgroundColor = UIColor.systemGray6
+        imageView.backgroundColor = UIColor(red: 240/255, green: 240/255, blue: 245/255, alpha: 1)
         imageView.translatesAutoresizingMaskIntoConstraints = false
         
-        nameLabel.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        nameLabel.font = UIFont.systemFont(ofSize: 15, weight: .semibold)
         nameLabel.textAlignment = .center
         nameLabel.numberOfLines = 2
         nameLabel.translatesAutoresizingMaskIntoConstraints = false
         
-        priceLabel.font = UIFont.systemFont(ofSize: 14, weight: .bold)
+        priceLabel.font = UIFont.systemFont(ofSize: 17, weight: .bold)
         priceLabel.textAlignment = .center
+        priceLabel.textColor = UIColor(red: 0, green: 122/255, blue: 255/255, alpha: 1)
         priceLabel.translatesAutoresizingMaskIntoConstraints = false
         
-        addButton.setTitle("Add 🛒", for: .normal)
+        addButton.setTitle("Add to Cart", for: .normal)
+        addButton.backgroundColor = .black
+        addButton.setTitleColor(.white, for: .normal)
+        addButton.titleLabel?.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
+        addButton.layer.cornerRadius = 8
+        addButton.clipsToBounds = true
         addButton.translatesAutoresizingMaskIntoConstraints = false
         addButton.addTarget(self, action: #selector(addTapped), for: .touchUpInside)
+        addButton.addTarget(self, action: #selector(buttonPressed), for: .touchDown)
+        addButton.addTarget(self, action: #selector(buttonReleased), for: [.touchUpInside, .touchDragExit, .touchCancel])
         
         contentView.addSubview(imageView)
         contentView.addSubview(nameLabel)
@@ -216,19 +252,24 @@ final class ProductCell: UICollectionViewCell {
             nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 4),
             nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -4),
             
-            priceLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
+            priceLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 6),
             priceLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
             priceLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             
-            addButton.topAnchor.constraint(equalTo: priceLabel.bottomAnchor, constant: 4),
-            addButton.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
-            addButton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8)
+            addButton.topAnchor.constraint(equalTo: priceLabel.bottomAnchor, constant: 8),
+            addButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
+            addButton.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
+            addButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            addButton.heightAnchor.constraint(equalToConstant: 32)
         ])
     }
     
     func configure(with product: Product) {
         nameLabel.text = product.name
-        priceLabel.text = "\(product.price) SAR"
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        let formattedPrice = formatter.string(from: NSNumber(value: product.price)) ?? "\(product.price)"
+        priceLabel.text = "﷼ \(formattedPrice)"
         
         imageView.image = UIImage(systemName: "photo")
         
@@ -241,6 +282,18 @@ final class ProductCell: UICollectionViewCell {
                     self.imageView.image = image
                 }
             }.resume()
+        }
+    }
+    
+    @objc private func buttonPressed() {
+        UIView.animate(withDuration: 0.12) {
+            self.addButton.transform = CGAffineTransform(scaleX: 0.95, y: 0.95)
+        }
+    }
+
+    @objc private func buttonReleased() {
+        UIView.animate(withDuration: 0.12) {
+            self.addButton.transform = .identity
         }
     }
     

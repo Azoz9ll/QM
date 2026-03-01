@@ -7,7 +7,7 @@
 
 import UIKit
 import PassKit
-
+// faill details
 class ProductDetailViewController: UIViewController, PKPaymentAuthorizationViewControllerDelegate {
 
     var product: Product?
@@ -28,71 +28,72 @@ class ProductDetailViewController: UIViewController, PKPaymentAuthorizationViewC
 
     private func setupUI() {
 
+        view.backgroundColor = UIColor(red: 245/255, green: 245/255, blue: 247/255, alpha: 1)
+
         imageView.contentMode = .scaleAspectFit
         imageView.translatesAutoresizingMaskIntoConstraints = false
 
-        nameLabel.font = .boldSystemFont(ofSize: 22)
+        nameLabel.font = .boldSystemFont(ofSize: 26)
+        nameLabel.numberOfLines = 2
         nameLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        priceLabel.font = .systemFont(ofSize: 20)
-        priceLabel.textColor = .systemBlue
+        priceLabel.font = .systemFont(ofSize: 30, weight: .heavy)
+        priceLabel.textColor = .black
         priceLabel.translatesAutoresizingMaskIntoConstraints = false
 
+        descriptionLabel.font = .systemFont(ofSize: 16)
+        descriptionLabel.textColor = .darkGray
         descriptionLabel.numberOfLines = 0
         descriptionLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        addButton.setTitle("Add To Cart", for: .normal)
-        addButton.titleLabel?.font = .boldSystemFont(ofSize: 18)
-        addButton.backgroundColor = UIColor.systemGray.withAlphaComponent(0.25)
-        addButton.setTitleColor(.black, for: .normal)
-        addButton.layer.cornerRadius = 16
-        addButton.layer.borderWidth = 1
-        addButton.layer.borderColor = UIColor.systemGray.withAlphaComponent(0.5).cgColor
-        addButton.layer.masksToBounds = true
-        addButton.translatesAutoresizingMaskIntoConstraints = false
-
         buyButton.setTitle("Buy Now", for: .normal)
-        buyButton.titleLabel?.font = .boldSystemFont(ofSize: 18)
-        buyButton.backgroundColor = UIColor.systemGray.withAlphaComponent(0.25)
-        buyButton.setTitleColor(.black, for: .normal)
-        buyButton.layer.cornerRadius = 16
-        buyButton.layer.borderWidth = 1
-        buyButton.layer.borderColor = UIColor.systemGray.withAlphaComponent(0.5).cgColor
-        buyButton.layer.masksToBounds = true
+        buyButton.backgroundColor = .black
+        buyButton.setTitleColor(.white, for: .normal)
+        buyButton.layer.cornerRadius = 18
+        buyButton.titleLabel?.font = .systemFont(ofSize: 18, weight: .semibold)
         buyButton.translatesAutoresizingMaskIntoConstraints = false
+
+        addButton.setTitle("Add to Cart", for: .normal)
+        addButton.setTitleColor(.black, for: .normal)
+        addButton.layer.cornerRadius = 18
+        addButton.layer.borderWidth = 1.5
+        addButton.layer.borderColor = UIColor.black.cgColor
+        addButton.titleLabel?.font = .systemFont(ofSize: 18, weight: .semibold)
+        addButton.translatesAutoresizingMaskIntoConstraints = false
 
         view.addSubview(imageView)
         view.addSubview(nameLabel)
         view.addSubview(priceLabel)
         view.addSubview(descriptionLabel)
-        view.addSubview(addButton)
         view.addSubview(buyButton)
+        view.addSubview(addButton)
 
         NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
+            imageView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 30),
             imageView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            imageView.widthAnchor.constraint(equalToConstant: 220),
-            imageView.heightAnchor.constraint(equalToConstant: 220),
+            imageView.widthAnchor.constraint(equalTo: view.widthAnchor, multiplier: 0.75),
+            imageView.heightAnchor.constraint(equalTo: imageView.widthAnchor),
 
-            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 20),
-            nameLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 24),
+            nameLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 28),
+            nameLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -28),
 
-            priceLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 8),
-            priceLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            priceLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 14),
+            priceLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
 
-            descriptionLabel.topAnchor.constraint(equalTo: priceLabel.bottomAnchor, constant: 20),
-            descriptionLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            descriptionLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            descriptionLabel.topAnchor.constraint(equalTo: priceLabel.bottomAnchor, constant: 18),
+            descriptionLabel.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            descriptionLabel.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
 
-            addButton.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 30),
-            addButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            addButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
-            addButton.heightAnchor.constraint(equalToConstant: 55),
+            buyButton.topAnchor.constraint(equalTo: descriptionLabel.bottomAnchor, constant: 36),
+            buyButton.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            buyButton.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+            buyButton.heightAnchor.constraint(equalToConstant: 56),
 
-            buyButton.topAnchor.constraint(equalTo: addButton.bottomAnchor, constant: 15),
-            buyButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 30),
-            buyButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
-            buyButton.heightAnchor.constraint(equalToConstant: 55)
+            addButton.topAnchor.constraint(equalTo: buyButton.bottomAnchor, constant: 14),
+            addButton.leadingAnchor.constraint(equalTo: nameLabel.leadingAnchor),
+            addButton.trailingAnchor.constraint(equalTo: nameLabel.trailingAnchor),
+            addButton.heightAnchor.constraint(equalToConstant: 56)
         ])
 
         addButton.addTarget(self, action: #selector(addToCartTapped), for: .touchUpInside)
@@ -103,7 +104,10 @@ class ProductDetailViewController: UIViewController, PKPaymentAuthorizationViewC
         guard let product = product else { return }
 
         nameLabel.text = product.name
-        priceLabel.text = "\(product.price) SAR"
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        let formatted = formatter.string(from: NSNumber(value: product.price)) ?? "\(product.price)"
+        priceLabel.text = "\(formatted) SAR"
         descriptionLabel.text = product.description
 
         if let url = URL(string: "http://localhost:8000/\(product.imageUrl)") {
